@@ -1,0 +1,137 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Zorkcoin Paper Wallet</title>
+  <style>
+//paper.css
+  </style>
+</head>
+<body>
+  <div id="generate">
+    <span id="generatelabelbitcoinaddress">Generating Bitcoin Address...</span><br>
+    <span id="generatelabelmovemouse">MOVE your mouse around to add some extra randomness... </span><span id="mousemovelimit"></span><br>
+    <span id="generatelabelkeypress">OR type some random characters into this textbox</span>
+    <input type="text" id="generatekeyinput"><br>
+    <div id="seedpooldisplay"></div>
+  </div>
+
+  <div class="wrap">
+    <h1>Zorkcoin<span class="tm">™</span> Paper Wallet</h1>
+
+    <div class="grid">
+      <div class="panel">
+        <div class="controls">
+          <label>Mnemonic Length
+            <select id="wordCount">
+              <option value="24" selected>24 words</option>
+              <option value="12">12 words</option>
+            </select>
+          </label>
+
+          <label>Network
+            <select id="network">
+              <option value="main" selected>Mainnet (zork)</option>
+              <option value="test">Testnet (zorktest)</option>
+              <option value="regtest">Regtest (zorksim)</option>
+            </select>
+          </label>
+
+          <button id="regenerate">Regenerate</button>
+        </div>
+
+        <h3>Mnemonic</h3>
+        <textarea id="mnemonic" readonly></textarea>
+        <label>Passphrase (BIP39, optional)
+          <input type="text" id="passphrase" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="showPrivateKey">
+          Extended private key display
+        </label>
+        <div id="privateKeyBlock" class="private-key-block" style="display:none">
+          <h3>Extended Private Key</h3>
+          <textarea id="extendedPrivateKey" readonly></textarea>
+        </div>
+        <label class="checkbox-label">
+          <input type="checkbox" id="showRegularPrivateKey">
+          Regular private key display
+        </label>
+        <div id="regularPrivateKeyBlock" class="private-key-block" style="display:none">
+          <h3>Regular Private Key (WIF)</h3>
+          <textarea id="regularPrivateKey" readonly></textarea>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>BIP84 Path</h3>
+        <div id="path" class="mono"></div>
+        <h3>Bech32 Address</h3>
+        <div id="address" class="mono address"></div>
+        <h3>QR Code</h3>
+        <canvas id="qr" width="360" height="360"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- hidden config expected by jsbip39 -->
+  <div class="entropy-container" style="display:none">
+    <input class="pbkdf2-rounds" value="2048">
+  </div>
+
+  <script>
+//cryptojs.js
+  </script>
+  <script>
+//cryptojs.sha256.js
+  </script>
+  <script>
+//cryptojs.ripemd160.js
+  </script>
+  <script>
+//biginteger.js
+  </script>
+  <script>
+//ellipticcurve.js
+  </script>
+  <script>
+//bitcoinjs-lib.js
+  </script>
+  <script>
+//bitcoinjs-lib.util.js
+  </script>
+  <script>
+//bitcoinjs-lib.base58.js
+  </script>
+  <script>
+//bitcoinjs-lib.address.js
+  </script>
+  <script>
+//bitcoinjs-lib.ecdsa.js
+  </script>
+  <script>
+//bitcoinjs-lib.eckey.js
+  </script>
+  <script>
+//securerandom.js
+  </script>
+  <script>
+//crypto-sjcl.js
+  </script>
+  <script>
+//jquery-3.2.1.js
+  </script>
+  <script>
+//wordlist_english.js
+  </script>
+  <script>
+//jsbip39.js
+  </script>
+  <script>
+//qrcode.js
+  </script>
+  <script>
+//paper-app.js
+  </script>
+</body>
+</html>

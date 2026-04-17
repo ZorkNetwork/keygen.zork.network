@@ -1,0 +1,10 @@
+{
+  "name": "zorkcoin-paper",
+  "version": "1.0.0",
+  "description": "Self-contained Zorkcoin paper wallet generator",
+  "main": "Gruntfile.js",
+  "devDependencies": {
+    "grunt": "^1.6.1",
+    "grunt-lineending": "^1.0.0"
+  }
+}
