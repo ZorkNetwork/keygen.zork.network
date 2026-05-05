@@ -111,7 +111,26 @@ textarea {
   font-family: monospace;
   font-size: 12px;
   box-sizing: border-box;
+  margin-bottom: 8px;
+}
+
+.mnemonic-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 10px;
+}
+
+.mnemonic-error {
+  color: #b91c1c;
+  font-size: 13px;
+  flex: 1;
+  min-width: 200px;
+}
+
+.mnemonic-error:empty {
+  display: none;
 }
 
 .mono {

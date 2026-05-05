@@ -208,6 +208,41 @@
     return Bitcoin.Base58.encode(raw.concat(checksum));
   }
 
+  function mnemonicWordsLowercased(raw) {
+    var words = mnemonicEngine.splitWords(raw);
+    for (var i = 0; i < words.length; i++) {
+      words[i] = words[i].toLowerCase();
+    }
+    return words;
+  }
+
+  function canonicalMnemonicFromRaw(raw) {
+    return mnemonicEngine.joinWords(mnemonicWordsLowercased(raw));
+  }
+
+  function setMnemonicError(message) {
+    var el = document.getElementById("mnemonicError");
+    el.textContent = message || "";
+  }
+
+  function clearDerivedDisplay() {
+    document.getElementById("path").textContent = "";
+    document.getElementById("address").textContent = "";
+    document.getElementById("extendedPrivateKey").value = "";
+    document.getElementById("regularPrivateKey").value = "";
+    var canvas = document.getElementById("qr");
+    var ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+
+  function syncWordCountSelect(wordCount) {
+    var select = document.getElementById("wordCount");
+    if (wordCount === 12 || wordCount === 24) {
+      select.value = String(wordCount);
+    }
+  }
+
   function renderQr(text) {
     var qr;
     for (var typeNum = 1; typeNum <= 12; typeNum++) {
@@ -242,11 +277,35 @@
     }
   }
 
-  function updateAddressFromCurrentMnemonic() {
-    if (!appState.mnemonic) return;
+  function updateAddressFromCurrentMnemonic(options) {
+    options = options || {};
+    var raw = document.getElementById("mnemonic").value;
+    var mnemonic = canonicalMnemonicFromRaw(raw);
+
+    if (!mnemonic) {
+      setMnemonicError("");
+      clearDerivedDisplay();
+      appState.mnemonic = "";
+      return;
+    }
+
+    if (!mnemonicEngine.check(mnemonic)) {
+      setMnemonicError("Invalid BIP39 mnemonic (unknown words or bad checksum).");
+      clearDerivedDisplay();
+      appState.mnemonic = "";
+      return;
+    }
+
+    setMnemonicError("");
+    if (options.normalizeTextarea) {
+      document.getElementById("mnemonic").value = mnemonic;
+      syncWordCountSelect(mnemonicEngine.splitWords(mnemonic).length);
+    }
+
+    appState.mnemonic = mnemonic;
     var network = document.getElementById("network").value;
     var passphrase = document.getElementById("passphrase").value || "";
-    var seedHex = mnemonicEngine.toSeed(appState.mnemonic, passphrase);
+    var seedHex = mnemonicEngine.toSeed(mnemonic, passphrase);
     var path = buildPath(network);
     var child = derivePath(seedHex, path);
     var address = generateP2WPKHAddress(child.key, NETWORKS[network].hrp);
@@ -258,6 +317,10 @@
     document.getElementById("extendedPrivateKey").value = xprv;
     document.getElementById("regularPrivateKey").value = wif;
     renderQr(address);
+  }
+
+  function applyMnemonicFromUi() {
+    updateAddressFromCurrentMnemonic({ normalizeTextarea: true });
   }
 
   function updatePrivateKeyVisibility() {
@@ -366,8 +429,13 @@
 
     document.getElementById("regenerate").addEventListener("click", resetSeedingCycle);
     document.getElementById("wordCount").addEventListener("change", regenerate);
-    document.getElementById("network").addEventListener("change", updateAddressFromCurrentMnemonic);
-    document.getElementById("passphrase").addEventListener("input", updateAddressFromCurrentMnemonic);
+    document.getElementById("network").addEventListener("change", function () {
+      updateAddressFromCurrentMnemonic();
+    });
+    document.getElementById("passphrase").addEventListener("input", function () {
+      updateAddressFromCurrentMnemonic();
+    });
+    document.getElementById("applyMnemonic").addEventListener("click", applyMnemonicFromUi);
     document.getElementById("showPrivateKey").addEventListener("change", updatePrivateKeyVisibility);
     document.getElementById("showRegularPrivateKey").addEventListener("change", updatePrivateKeyVisibility);
   }
